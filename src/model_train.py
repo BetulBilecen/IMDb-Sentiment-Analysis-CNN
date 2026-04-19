@@ -28,6 +28,8 @@ from sklearn.metrics import confusion_matrix
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
+import pickle #Eğitilen modeli kaydetmek için
+
 
 # 2. Load Dataset (Veri Setinin Yüklenmesi)
 df = pd.read_csv("../data/IMDB Dataset.csv")
@@ -67,12 +69,12 @@ def Enhanced_CNN_Attention_Model(input_len=200, vocab_size=10000, embedding_dim=
     # A. Temel Özelliklerin Öğrenilmesi
     cnn1 = Conv1D(filters=32, kernel_size=5, activation="relu", padding="same")(embedding_layer)
     pool1 = MaxPooling1D(pool_size=2)(cnn1)
-    drop1 = Dropout(0.5)(pool1)
+    drop1 = Dropout(0.6)(pool1)
 
     # B. Orta Düzey Özelliklerin Öğrenilmesi
     cnn2 = Conv1D(filters=64, kernel_size=5, activation="relu", padding="same")(drop1)
     pool2 = MaxPooling1D(pool_size=2)(cnn2)
-    drop2 = Dropout(0.5)(pool2)
+    drop2 = Dropout(0.6)(pool2)
 
     # C. Derin Özelliklerin Öğrenilmesi
     cnn3 = Conv1D(filters=128, kernel_size=5, activation="relu", padding="same")(drop2)
@@ -174,3 +176,13 @@ history = my_model.fit(
 
 # 9.3. Eğitim sonuçlarını görselleştirme
 Plot_Training_History(history, my_model)
+
+# 9.4. Eğitim modelini ve Tokenizer'ı kaydetme
+# Modeli kaydetme
+my_model.save("imdb_sentiment_model1.keras")
+
+# Tokenizer'ı kaydetme
+with open('tokenizer.pickle', 'wb') as handle:
+    pickle.dump(tokenizer, handle, protocol=pickle.HIGHEST_PROTOCOL)
+
+print("Model ve Tokenizer başarıyla kaydedildi! Artık canlı analize hazırız. 🚀")

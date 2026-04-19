@@ -13,3 +13,6 @@ data/IMDB Dataset.csv
 # IDE specific settings (optional)
 .vscode/
 .idea/
+
+#APIKEY add
+.env
